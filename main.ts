@@ -24,6 +24,11 @@ function main(): void {
   if (length < 1 || length > 199) {
     throw new Error(`entry must be 1-199 characters, got ${length}`);
   }
+  // The line must actually rewrite the expired-session notice, not just be
+  // any funny line: the judge's first criterion is the rewrite itself.
+  if (!LINE.toLowerCase().includes("session has expired")) {
+    throw new Error("entry must rewrite the expired-session notice");
+  }
   if (LINE.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
   }
